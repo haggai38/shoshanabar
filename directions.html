@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shoshana</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Hb;src:url(/a/heebo-400.woff2) format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:Hb;src:url(/a/heebo-600.woff2) format('woff2');font-weight:600 900;font-display:block}
+@font-face{font-family:Pl;src:url(/a/plex-400.woff2) format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:Pl;src:url(/a/plex-600.woff2) format('woff2');font-weight:600 900;font-display:block}
+html,body{margin:0;height:100%;background:#f6f2ec;overflow:hidden}
+svg{display:block;width:100vw;height:100vh}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+#pp{position:fixed;bottom:12px;inset-inline-start:12px;width:40px;height:40px;border-radius:50%;border:1px solid #191416;background:#fffdf9;color:#191416;display:grid;place-items:center;cursor:pointer;padding:0;z-index:5}
+#pp:focus-visible{outline:3px solid #c4164a;outline-offset:2px}
+#pp svg{width:14px;height:14px;fill:currentColor}
+text{font-family:var(--f);}
+</style>
+</head>
+<body>
+<main><h1 class="sr" id="h1"></h1><svg id="s" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"></svg><button type="button" id="pp" hidden></button></main>
+<script>
+const P=new URLSearchParams(location.search);
+const LS={"he": {"t1": "איך מגיעים", "t2": "לשושנה?", "t3": "הוראות הגעה ברגל · שושן 7, ירושלים", "aH": "מרחוב כורש", "aS": "ברגל, מכל צד של הרחוב", "a1": "ממשיכים ברחוב כורש", "a2": "פונים לעוזי חסון, לכיוון יפו", "a3": "ימינה לשושן, עד סוף הרחוב", "bH": "מרחוב יפו", "bS": "ברגל, בשתי דרכים", "b1": "בעוזי חסון, ושמאלה לשושן", "b2": "או בשביל, לאמצע שושן", "b3": "ומשם שמאלה, עד הבר", "cH": "באים ברכב?", "cS": "מ-20:00 אין כניסה ברכב לשושן", "c1": "חניון ספרא: הכי קרוב והכי זול", "c2": "עוד חניונים: ינאי, ממילא, כרטא", "c3": "או כחול-לבן ברחובות מסביב", "n1": "ירושלמים? יש הנחה עם", "n2": "כרטיס \"ירושלמי\"", "jaffa": "יפו", "koresh": "כורש", "uzi": "עוזי חסון", "shoshan": "שושן", "safra": "כיכר ספרא", "shlomzion": "שלומציון המלכה", "shivtei": "שבטי ישראל", "yanai": "ינאי", "tram": "רכבת קלה · העירייה", "pin": "שושנה", "pS": "חניון ספרא", "pS2": "שבטי ישראל 7", "pY": "חניון ינאי", "end": "שושן 7, ירושלים · נתראה בבר", "title": "איך מגיעים לשושנה ברגל"}, "en": {"t1": "How to get to", "t2": "Shoshana?", "t3": "Walking directions · 7 Shoshan St, Jerusalem", "aH": "From Koresh St", "aS": "On foot, from either end", "a1": "Walk along Koresh St", "a2": "Turn onto Uzi Hasson, toward Jaffa St", "a3": "Right onto Shoshan, to the end", "bH": "From Jaffa St", "bS": "On foot, two ways", "b1": "Take Uzi Hasson, then left onto Shoshan", "b2": "Or take the path to mid-Shoshan", "b3": "Then left, all the way to the bar", "cH": "Coming by car?", "cS": "No cars on Shoshan St after 20:00", "c1": "Safra parking: closest and cheapest", "c2": "More lots: Yanai, Mamilla, Karta", "c3": "Or blue-and-white street parking nearby", "n1": "Jerusalem residents? Discount with", "n2": "the “Yerushalmi” card", "jaffa": "Jaffa", "koresh": "Koresh", "uzi": "Uzi Hasson", "shoshan": "Shoshan", "safra": "Safra Sq.", "shlomzion": "Shlomzion HaMalka", "shivtei": "Shivtei Israel", "yanai": "Yanai", "tram": "Light rail · City Hall", "pin": "Shoshana", "pS": "Safra Parking", "pS2": "7 Shivtei Israel St", "pY": "Yanai Parking", "end": "7 Shoshan St, Jerusalem · See you at the bar", "title": "Walking directions to Shoshana"}, "ru": {"t1": "Как дойти", "t2": "до Shoshana?", "t3": "Пешком · ул. Шошан, 7, Иерусалим", "aH": "С улицы Кореш", "aS": "Пешком, с любой стороны", "a1": "Идите по улице Кореш", "a2": "Сверните на Узи Хасон, к Яффо", "a3": "Направо на Шошан, до конца улицы", "bH": "С улицы Яффо", "bS": "Пешком, два пути", "b1": "По Узи Хасон, затем налево на Шошан", "b2": "Или по проходу к середине Шошан", "b3": "Оттуда налево, до самого бара", "cH": "На машине?", "cS": "С 20:00 въезд на Шошан закрыт", "c1": "Парковка Сафра: ближе и дешевле всех", "c2": "Ещё: Янай, Мамилла, Карта", "c3": "Или бело-голубая парковка рядом", "n1": "Живёте в Иерусалиме? Скидка", "n2": "по карте «Йерушалми»", "jaffa": "Яффо", "koresh": "Кореш", "uzi": "Узи Хасон", "shoshan": "Шошан", "safra": "пл. Сафра", "shlomzion": "Шломцион ха-Малка", "shivtei": "Шивтей Исраэль", "yanai": "Янай", "tram": "Трамвай · Мэрия", "pin": "Shoshana", "pS": "Парковка Сафра", "pS2": "Шивтей Исраэль, 7", "pY": "Парковка Янай", "end": "ул. Шошан, 7, Иерусалим · Ждём вас в баре", "title": "Как дойти до Shoshana пешком"}, "fr": {"t1": "Comment venir", "t2": "à Shoshana ?", "t3": "À pied · 7 rue Shoshan, Jérusalem", "aH": "Depuis la rue Koresh", "aS": "À pied, d’un côté comme de l’autre", "a1": "Suivez la rue Koresh", "a2": "Prenez Uzi Hasson, vers Jaffa", "a3": "À droite dans Shoshan, jusqu’au bout", "bH": "Depuis la rue Jaffa", "bS": "À pied, deux chemins", "b1": "Par Uzi Hasson, puis à gauche dans Shoshan", "b2": "Ou par le passage, au milieu de Shoshan", "b3": "Puis à gauche, jusqu’au bar", "cH": "En voiture ?", "cS": "Rue Shoshan fermée aux voitures dès 20 h", "c1": "Parking Safra : le plus proche et le moins cher", "c2": "Aussi : Yanai, Mamilla, Karta", "c3": "Ou stationnement bleu et blanc autour", "n1": "Vous habitez Jérusalem ? Réduction", "n2": "avec la carte « Yerushalmi »", "jaffa": "Jaffa", "koresh": "Koresh", "uzi": "Uzi Hasson", "shoshan": "Shoshan", "safra": "place Safra", "shlomzion": "Shlomzion HaMalka", "shivtei": "Shivtei Israel", "yanai": "Yanai", "tram": "Tramway · Hôtel de ville", "pin": "Shoshana", "pS": "Parking Safra", "pS2": "7 rue Shivtei Israel", "pY": "Parking Yanai", "end": "7 rue Shoshan, Jérusalem · À tout à l’heure au bar", "title": "Venir à pied à Shoshana"}, "es": {"t1": "Cómo llegar", "t2": "a Shoshana", "t3": "A pie · calle Shoshan 7, Jerusalén", "aH": "Desde la calle Koresh", "aS": "A pie, desde cualquier lado", "a1": "Sigue por la calle Koresh", "a2": "Gira en Uzi Hasson, hacia Jaffa", "a3": "A la derecha en Shoshan, hasta el final", "bH": "Desde la calle Jaffa", "bS": "A pie, dos caminos", "b1": "Por Uzi Hasson y a la izquierda en Shoshan", "b2": "O por el pasaje, a mitad de Shoshan", "b3": "Y a la izquierda, hasta el bar", "cH": "¿Vienes en coche?", "cS": "Desde las 20:00 no entran coches a Shoshan", "c1": "Parking Safra: el más cercano y barato", "c2": "Otros: Yanai, Mamilla, Karta", "c3": "O zona azul y blanca en las calles cercanas", "n1": "¿Vives en Jerusalén? Descuento", "n2": "con la tarjeta «Yerushalmi»", "jaffa": "Jaffa", "koresh": "Koresh", "uzi": "Uzi Hasson", "shoshan": "Shoshan", "safra": "plaza Safra", "shlomzion": "Shlomzion HaMalka", "shivtei": "Shivtei Israel", "yanai": "Yanai", "tram": "Tranvía · Ayuntamiento", "pin": "Shoshana", "pS": "Parking Safra", "pS2": "calle Shivtei Israel 7", "pY": "Parking Yanai", "end": "Calle Shoshan 7, Jerusalén · Nos vemos en el bar", "title": "Cómo llegar a pie a Shoshana"}};
+const PZ={"he": ["עצירת האנימציה", "הפעלת האנימציה"], "en": ["Pause animation", "Play animation"], "ru": ["Остановить анимацию", "Запустить анимацию"], "fr": ["Mettre l’animation en pause", "Relancer l’animation"], "es": ["Pausar la animación", "Reanudar la animación"]};
+const LANG=LS[P.get('lang')]?P.get('lang'):'he', TX=LS[LANG], LTR=LANG!=='he';
+document.documentElement.lang=LANG;document.documentElement.dir=LTR?'ltr':'rtl';document.title=TX.title;document.getElementById('h1').textContent=TX.title;
+const FONT=LTR?'Pl':'Hb';
+document.documentElement.style.setProperty('--f',FONT);
+const W=+P.get('w')||innerWidth, H=+P.get('h')||innerHeight;
+const V=H>W*1.1;            // vertical layout
+const C={bg:'#f6f2ec',blk:'#ebe3da',cas:'#d8ccc0',st:'#fffdf9',ink:'#191416',mute:'#776b6e',rose:'#c4164a',green:'#dde5cc'};
+// ---------- geo data (OSM, offsets x1e-5 deg from 31.775N 35.215E) ----------
+const G={
+ jaffa:[[585,635],[549,707],[512,781],[508,793],[504,827],[501,836],[462,895],[427,946],[402,983],[397,996],[385,994],[382,1002],[377,1009],[365,1017],[326,1041],[301,1056],[285,1068],[230,1134]],
+ koresh:[[540,612],[511,669],[511,679],[457,790],[387,900],[382,905],[371,912],[364,913],[357,910]],
+ koreshPed:[[364,913],[366,937],[307,1028],[302,1045]],
+ uzi:[[503,830],[477,809],[426,761],[416,753]],
+ shoshan:[[477,809],[437,876],[401,945]],
+ shlomzion:[[600,610],[558,637],[437,718],[366,763],[339,768]],
+ shlomo:[[230,740],[268,776],[283,781],[308,791],[321,803],[331,819],[350,868],[357,910],[372,958],[385,994],[398,1012],[408,1019]],
+ yanai:[[366,763],[382,814],[361,860],[345,873]],
+ shivtei:[[408,1019],[461,1008],[494,1006],[525,1003],[559,985],[588,974],[633,960],[675,954],[757,951]],
+ tzan:[[342,1043],[378,1038],[406,1051],[449,1119]],
+ safra:[[515,801],[542,848],[563,924],[539,935],[508,866],[506,839],[513,803]],
+ passage:[[462,895],[457,894],[437,876]],
+ city:[[579,848],[552,861],[567,900],[582,933],[609,916]],
+};
+const TRAM=[468,886], BAR=[402,943], SAFRA_P=[512,1006], YANAI_P=[379,808], TZAHAL=[290,1065];
+// projection: metres, rotated so Koresh runs horizontally (SE -> right)
+const th=Math.atan2(138,209), cs=Math.cos(th), sn=Math.sin(th);
+function pr(p){const x=p[1]*0.946, y=-p[0]*1.112; return [x*cs+y*sn, -x*sn+y*cs];}
+// ---------- layout ----------
+let MAP, CAP;  // map viewport rect, caption anchor
+if(V){MAP={x:0,y:H*0.355,w:W,h:H*0.645}; CAP={x:LTR?70:W-70,y:H*0.085,w:W-140};}
+else {const pw=LTR?0.43:0.38;MAP={x:LTR?W*pw:0,y:0,w:W*(1-pw),h:H}; CAP={x:LTR?90:W-90,y:H*0.17,w:W*pw-130};}
+const DS=LTR?1:-1;
+const U=Math.min(W,H)/1080; // ui scale
+// camera targets [centre (geo), px per metre factor]
+function geoMid(a,b){return [(a[0]+b[0])/2,(a[1]+b[1])/2];}
+const CAM={
+ wide:{c:[440,860],z:V?3.6:3.2},
+ a:{c:[440,850],z:V?4.0:3.7},
+ b:{c:[445,870],z:V?4.0:3.7},
+ park:{c:[445,890],z:V?2.9:2.7},
+};
+// ---------- helpers ----------
+const NS='http://www.w3.org/2000/svg';
+const svg=document.getElementById('s');
+svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);(parent||svg).appendChild(e);return e;}
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const eo=t=>1-Math.pow(1-t,3);
+const back=t=>{const c=1.7;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2);};
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+function lerp(a,b,k){return a+(b-a)*k;}
+// ---------- static scene ----------
+el('rect',{x:0,y:0,width:W,height:H,fill:C.bg});
+const clip=el('clipPath',{id:'mc'},el('defs',{}));
+el('rect',{x:MAP.x,y:MAP.y,width:MAP.w,height:MAP.h,rx:V?0:0},clip);
+const mapG=el('g',{'clip-path':'url(#mc)'});
+const world=el('g',{},mapG);
+function poly(pts){return pts.map(p=>pr(p)).map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' ');}
+// faint block texture
+const blocks=el('g',{opacity:0},world);
+// squares
+const safra=el('path',{d:poly(G.safra)+'Z',fill:C.green,opacity:0},world);
+const city=el('path',{d:poly(G.city)+'Z',fill:'#e2d6c9',opacity:0},world);
+const streets=['shlomo','shlomzion','yanai','koresh','koreshPed','uzi','shoshan','shivtei','tzan','jaffa'];
+const pas=el('path',{d:poly(G.passage),fill:'none',stroke:'#cbbfb3','stroke-width':3.2,'stroke-dasharray':'1.2 2.2','stroke-linecap':'round',opacity:0},world);
+const casG=el('g',{},world), stG=el('g',{},world);
+const SW={jaffa:15,tzan:13,shivtei:11,shlomo:10,koresh:9,koreshPed:7,shlomzion:9,yanai:7,uzi:6,shoshan:7};
+const sp={};
+for(const k of streets){
+  const d=poly(G[k]);
+  const a=el('path',{d,fill:'none',stroke:C.cas,'stroke-width':SW[k]+2.4,'stroke-linecap':'round','stroke-linejoin':'round'},casG);
+  const b=el('path',{d,fill:'none',stroke:C.st,'stroke-width':SW[k],'stroke-linecap':'round','stroke-linejoin':'round'},stG);
+  sp[k]=[a,b];
+}
+// tram tracks on Jaffa
+const tram=el('path',{d:poly(G.jaffa.slice(0,9)),fill:'none',stroke:'#b9aca0','stroke-width':1.1,'stroke-dasharray':'2.2 1.6'},world);
+// shoshan highlight
+const shoHi=el('path',{d:poly(G.shoshan),fill:'none',stroke:C.rose,'stroke-width':7,'stroke-linecap':'round',opacity:0},world);
+// routes
+const routeG=el('g',{},world);
+function mkRoute(pts){
+  const d=poly(pts);
+  const halo=el('path',{d,fill:'none',stroke:C.rose,'stroke-opacity':.18,'stroke-width':9,'stroke-linecap':'round','stroke-linejoin':'round'},routeG);
+  const p=el('path',{d,fill:'none',stroke:C.rose,'stroke-width':3.2,'stroke-linecap':'round','stroke-linejoin':'round'},routeG);
+  const L=p.getTotalLength(); for(const e of [p,halo]){e.setAttribute('stroke-dasharray',L);e.setAttribute('stroke-dashoffset',L);}
+  const dot=el('circle',{r:3.6,fill:C.rose,stroke:'#fff','stroke-width':1.4,opacity:0},routeG);
+  // cumulative lengths of vertices to sync captions
+  const q=pts.map(pr);let acc=[0];for(let i=1;i<q.length;i++)acc.push(acc[i-1]+Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1]));
+  return {p,halo,dot,L,acc,set(k,o=1){const off=this.L*(1-k);p.setAttribute('stroke-dashoffset',off);halo.setAttribute('stroke-dashoffset',off);p.setAttribute('opacity',o);halo.setAttribute('opacity',o);
+    const pt=p.getPointAtLength(this.L*k);dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);dot.setAttribute('opacity',k>0&&k<1?o:0);}};
+}
+const KOR_W=[503,695], KOR_E=[392,892], JAF_N=[553,700];
+const rA1=mkRoute([KOR_W,[457,790],[477,809],[437,876],BAR]);
+const rA2=mkRoute([KOR_E,[457,790],[477,809],[437,876],BAR]);
+const rB1=mkRoute([JAF_N,[512,781],[508,793],[504,827],[503,830],[477,809],[437,876],BAR]);
+const rB2=mkRoute([[488,856],[462,895],[457,894],[437,876],BAR]);
+// ---------- labels (screen space, follow camera) ----------
+const labG=el('g',{},mapG);
+function mkLabel(geo,txt,o={}){
+  const g=el('g',{opacity:0},labG);
+  const sz=(o.size||26)*U;
+  const t=el('text',{'font-size':sz,'font-weight':o.w||400,fill:o.col||C.mute,'text-anchor':'middle','dominant-baseline':'middle','font-family':FONT,style:'paint-order:stroke',stroke:o.halo===false?'none':C.bg,'stroke-width':sz*0.28,'stroke-linejoin':'round'},g);
+  t.textContent=txt; return {g,geo,dx:(o.dx||0)*U,dy:(o.dy||0)*U,t};
+}
+const L={
+ jaffa:mkLabel([532,738],TX.jaffa,{size:30,w:800,col:C.ink}),
+ koresh:mkLabel([418,850],TX.koresh,{size:30,w:800,col:C.ink,dy:28}),
+ uzi:mkLabel([467,800],TX.uzi,{size:23,dx:-64}),
+ shoshan:mkLabel([452,850],TX.shoshan,{size:27,w:800,col:C.rose,dy:26}),
+ safra:mkLabel([535,880],TX.safra,{size:23,col:'#6f7d55'}),
+ shlomzion:mkLabel([540,655],TX.shlomzion,{size:21}),
+ shivtei:mkLabel([600,968],TX.shivtei,{size:21,dy:-20}),
+ yanai:mkLabel([355,862],TX.yanai,{size:21,dx:-36}),
+};
+// tram stop marker
+const tramG=el('g',{opacity:0},labG);
+const tramC=el('circle',{cx:0,cy:0,r:11*U,fill:C.ink,stroke:'#fff','stroke-width':3*U},tramG);
+const tramT=el('text',{'font-size':17*U,'font-weight':800,fill:'#fff','text-anchor':'middle','dominant-baseline':'central','font-family':'Hb'},tramG);tramT.textContent='';
+const tramL=mkLabel(TRAM,TX.tram,{size:24,w:800,col:C.ink,dy:-36});
+// bar pin
+const pinG=el('g',{opacity:0},labG);
+el('ellipse',{cx:0,cy:0,rx:11*U,ry:4*U,fill:'#000',opacity:.18},pinG);
+const pinBody=el('g',{},pinG);
+el('path',{d:`M0 0 C ${-6*U} ${-14*U} ${-22*U} ${-26*U} ${-22*U} ${-42*U} A ${22*U} ${22*U} 0 1 1 ${22*U} ${-42*U} C ${22*U} ${-26*U} ${6*U} ${-14*U} 0 0Z`,fill:C.rose},pinBody);
+el('circle',{cx:0,cy:-42*U,r:8*U,fill:'#fff'},pinBody);
+const pinL=mkLabel(BAR,TX.pin,{size:40,w:800,col:C.ink,dy:V?-92:-30,dx:V?0:95});
+// parking markers
+function mkP(geo,txt,sub,big){
+  const g=el('g',{opacity:0},labG);
+  const s=(big?46:36)*U;
+  el('rect',{x:-s/2,y:-s/2,width:s,height:s,rx:9*U,fill:'#1f5fbf'},g);
+  const t=el('text',{'font-size':s*0.72,'font-weight':800,fill:'#fff','text-anchor':'middle','dominant-baseline':'central','font-family':'Hb',y:s*0.03},g);t.textContent='P';
+  const lab=mkLabel(geo,txt,{size:big?30:24,w:800,col:C.ink,dy:-(s/U)/2-24});
+  const sl=sub?mkLabel(geo,sub,{size:21,col:C.mute,dy:(s/U)/2+20}):null;
+  return {g,geo,lab,sl};
+}
+const pSafra=mkP(SAFRA_P,TX.pS,TX.pS2,true);
+const pYanai=mkP(YANAI_P,TX.pY,null,false);
+// "no cars" badge on Shoshan
+const noCar=el('g',{opacity:0},labG);
+el('circle',{r:24*U,fill:'#fff',stroke:'#d0021b','stroke-width':5*U},noCar);
+el('rect',{x:-11*U,y:-6*U,width:22*U,height:9*U,rx:3*U,fill:C.ink},noCar);el('rect',{x:-6*U,y:-11*U,width:12*U,height:7*U,rx:2.5*U,fill:C.ink},noCar);el('circle',{cx:-6*U,cy:4*U,r:3*U,fill:C.ink},noCar);el('circle',{cx:6*U,cy:4*U,r:3*U,fill:C.ink},noCar);
+el('line',{x1:-17*U,y1:17*U,x2:17*U,y2:-17*U,stroke:'#d0021b','stroke-width':5*U},noCar);
+// edge chip for Mamilla / Karta
+const edge=el('g',{opacity:0},mapG);
+// ---------- caption panel ----------
+const capG=el('g',{});
+function capText(y,size,w,col){const t=el('text',{x:CAP.x,y,'font-size':size*U,'font-weight':w,fill:col,'text-anchor':'start','font-family':FONT,opacity:0},capG);return t;}
+const VS=V?1.05:1;
+const head=capText(CAP.y+ (V?40:30)*U,(V?84:78)*VS,800,C.ink);
+const sub=capText(CAP.y+(V?110:110)*U,(V?40:36),400,C.rose);
+const steps=[0,1,2].map(i=>{
+  const g=el('g',{opacity:0},capG);
+  const y=CAP.y+(V?190:200)*U+i*(V?92:104)*U;
+  el('circle',{cx:CAP.x+DS*24*U,cy:y-2*U,r:24*U,fill:C.rose},g);
+  const n=el('text',{x:CAP.x+DS*24*U,y:y-1*U,'font-size':27*U,'font-weight':800,fill:'#fff','text-anchor':'middle','dominant-baseline':'central','font-family':FONT},g);n.textContent=i+1;
+  const t=el('text',{x:CAP.x+DS*66*U,y,'font-size':(V?42:40)*U,'font-weight':400,fill:C.ink,'text-anchor':'start','dominant-baseline':'central','font-family':FONT},g);
+  return {g,t};
+});
+const note=capText(CAP.y+(V?440:560)*U,V?34:32,400,C.mute);
+const note2=capText(CAP.y+(V?482:612)*U,V?34:32,400,C.mute);
+// title card
+const titleG=el('g',{opacity:0});
+const tt1=el('text',{x:W/2,y:H/2-20*U,'font-size':(V?130:140)*U,'font-weight':800,fill:C.ink,'text-anchor':'middle','font-family':FONT},titleG);tt1.textContent=TX.t1;
+const tt2=el('text',{x:W/2,y:H/2+(V?120:125)*U,'font-size':(V?130:140)*U,'font-weight':800,fill:C.rose,'text-anchor':'middle','font-family':FONT},titleG);tt2.textContent=TX.t2;
+const tt3=el('text',{x:W/2,y:H/2+(V?205:215)*U,'font-size':40*U,fill:C.mute,'text-anchor':'middle','font-family':FONT},titleG);tt3.textContent=TX.t3;
+// end card
+const endG=el('g',{opacity:0});
+el('rect',{x:0,y:0,width:W,height:H,fill:'#000'},endG);
+const logoW=(V?640:620)*U, logoH=logoW*525/900;
+const logoWrap=el('g',{transform:`translate(${W/2} ${H*(V?0.46:0.44)})`},endG);
+const logo=el('image',{href:'/a/d80b66fc3388.png',x:-logoW/2,y:-logoH/2,width:logoW,height:logoH},logoWrap);
+const endL=el('text',{x:W/2,y:H*(V?0.695:0.80),'font-size':(V?52:50)*U,fill:'#fff','text-anchor':'middle','font-family':FONT,opacity:0},endG);endL.textContent=TX.end;
+// ---------- timeline ----------
+const T={title:[0,2.3],map:0.5,pin:2.4,A:3.1,B:9.5,C:15.7,end:21.6,dur:24.4};
+const camAt=t=>{
+  const keys=[[0,'wide'],[3.1,'a'],[9.3,'a'],[9.9,'b'],[15.5,'b'],[16.4,'park']];
+  let a=keys[0],b=keys[0];
+  for(let i=0;i<keys.length;i++){if(t>=keys[i][0]){a=keys[i];b=keys[i+1]||keys[i];}}
+  const k=b===a?0:ease(seg(t,a[0],b[0]-a[0]<1.2?b[0]:a[0]+ (b[0]-a[0])));
+  // move only during windows where next key is close (<1.2s) else hold
+  const kk=(b[0]-a[0])<1.3?ease(seg(t,a[0],b[0])):0;
+  const A=CAM[a[1]],B=CAM[b[1]];
+  return {c:[lerp(A.c[0],B.c[0],kk),lerp(A.c[1],B.c[1],kk)],z:lerp(A.z,B.z,kk)};
+};
+const fitW={};
+function fit(el,txt,maxW){if(el.textContent===txt)return;el.textContent=txt;const b=+el.dataset.fs||+el.getAttribute('font-size');el.dataset.fs=b;el.setAttribute('font-size',b);if(!txt)return;const w=el.getComputedTextLength();if(w>maxW)el.setAttribute('font-size',b*maxW/w);}
+const STEPW=CAP.w-66*U, HEADW=CAP.w+20*U;
+function setStep(i,txt,show){fit(steps[i].t,txt,STEPW);steps[i].g.setAttribute('opacity',show);}
+function circ(i,on){steps[i].g.querySelectorAll('circle,text:not(:last-child)').forEach(e=>e.setAttribute('visibility',on?'visible':'hidden'));}
+function render(t){
+  // camera
+  const cam=camAt(t);
+  const base=Math.min(MAP.w,MAP.h)/1080*cam.z* (V?1.0:1.0);
+  const z=base*(1+0.02*Math.sin(t*0.3));
+  const cc=pr(cam.c);
+  const ox=MAP.x+MAP.w/2-cc[0]*z, oy=MAP.y+MAP.h/2-cc[1]*z;
+  world.setAttribute('transform',`translate(${ox} ${oy}) scale(${z})`);
+  const S=g=>{const q=pr(g);return [ox+q[0]*z,oy+q[1]*z];};
+  // map reveal
+  const mr=eo(seg(t,T.map,T.map+1.4));
+  casG.setAttribute('opacity',mr);stG.setAttribute('opacity',mr);tram.setAttribute('opacity',mr);pas.setAttribute('opacity',mr);
+  safra.setAttribute('opacity',mr);city.setAttribute('opacity',mr*0.9);
+  const lr=eo(seg(t,1.3,2.2));
+  for(const k in L){const l=L[k];const q=S(l.geo);l.g.setAttribute('transform',`translate(${q[0]+l.dx} ${q[1]+l.dy})`);l.g.setAttribute('opacity',lr);}
+  // shoshan highlight
+  shoHi.setAttribute('opacity',0.9*seg(t,2.4,3.0)*(1-seg(t,T.C+0.3,T.C+0.8)*0.6));
+  // pin
+  const pk=seg(t,T.pin,T.pin+0.6), pq=S(BAR);
+  pinG.setAttribute('opacity',pk>0?1:0);
+  pinG.setAttribute('transform',`translate(${pq[0]} ${pq[1]})`);
+  pinBody.setAttribute('transform',`translate(0 ${-(1-back(pk))*60*U}) scale(${0.6+0.4*back(pk)})`);
+  pinL.g.setAttribute('transform',`translate(${pq[0]+pinL.dx} ${pq[1]+pinL.dy})`);pinL.g.setAttribute('opacity',seg(t,T.pin+0.3,T.pin+0.8));
+  // title card
+  const ti=eo(seg(t,0,0.6)), to=seg(t,1.9,2.4);
+  titleG.setAttribute('opacity',ti*(1-to));
+  titleG.setAttribute('transform',`translate(0 ${(1-ti)*30*U - to*40*U})`);
+  mapG.setAttribute('opacity',0.25+0.75*seg(t,1.9,2.5));
+  // captions
+  const cin=(a)=>eo(seg(t,a,a+0.4));
+  let hdr='',sb='',st=[['',0],['',0],['',0]],n1='',n2='';
+  let capO=1;
+  if(t>=T.A&&t<T.B){
+    hdr=TX.aH; sb=TX.aS;
+    const k1=seg(t,3.6,7.0), k2=seg(t,7.3,9.0);
+    rA1.set(ease(k1), 1-seg(t,7.2,7.6)*0.75); rA2.set(ease(k2), 1);
+    st=[[TX.a1,cin(3.7)],[TX.a2,cin(5.0)],[TX.a3,cin(5.9)]];
+    n1='';
+    capO=1-seg(t,T.B-0.35,T.B);
+  } else { rA1.set(t<T.A?0:1, 0); rA2.set(t<T.A?0:1,0); }
+  if(t>=T.B&&t<T.C){
+    hdr=TX.bH; sb=TX.bS;
+    const k1=seg(t,10.1,12.5), k2=seg(t,12.9,14.9);
+    rB1.set(ease(k1),1-seg(t,12.7,13.1)*0.75); rB2.set(ease(k2),1);
+    st=[[TX.b1,cin(10.1)],[TX.b2,cin(12.9)],[TX.b3,cin(14.0)]];
+    n1='';
+    capO=Math.min(cin(T.B),1-seg(t,T.C-0.35,T.C));
+  } else { rB1.set(0,0); rB2.set(0,0); }
+  if(t>=T.C){
+    hdr=TX.cH; sb=TX.cS;
+    st=[[TX.c1,cin(16.6)],[TX.c2,cin(17.6)],[TX.c3,cin(18.4)]];
+    n1=t>19.0?TX.n1:''; n2=t>19.0?TX.n2:'';
+    capO=cin(T.C)*(1-seg(t,T.end-0.3,T.end));
+  }
+  circ(2,!(t>=T.B&&t<T.C));
+  fit(head,hdr,HEADW); fit(sub,sb,HEADW);
+  const hk=t>=T.A&&t<T.B?cin(T.A):t>=T.B&&t<T.C?cin(T.B):cin(T.C);
+  head.setAttribute('opacity',hk*capO); sub.setAttribute('opacity',hk*capO);
+  head.setAttribute('transform',`translate(${(1-hk)*DS*30*U} 0)`);
+  {const key=st.map(x=>x[0]).join('|');if(window._stk!==key){window._stk=key;let mx=0;st.forEach((x,i)=>{const e=steps[i].t;const b=+e.dataset.fs||+e.getAttribute('font-size');e.dataset.fs=b;e.setAttribute('font-size',b);e.textContent=x[0];if(x[0])mx=Math.max(mx,e.getComputedTextLength());});const k=mx>STEPW?STEPW/mx:1;steps.forEach(o=>o.t.setAttribute('font-size',+o.t.dataset.fs*k));}}
+  st.forEach((s,i)=>{steps[i].g.setAttribute('opacity',s[1]*capO);steps[i].g.setAttribute('transform',`translate(${(1-s[1])*DS*24*U} 0)`);});
+  fit(note,n1,HEADW); fit(note2,n2,HEADW);
+  const nk=t>19.0&&t>=T.C?cin(19.0):(n1?cin(t>=T.B?13.4:7.3):0);
+  note.setAttribute('opacity',nk*capO); note2.setAttribute('opacity',nk*capO);
+  if(n2){note.setAttribute('fill',C.mute);note2.setAttribute('fill',C.rose);note2.setAttribute('font-weight',800);}
+  // tram marker
+  const tk=0;
+  const tq=S(TRAM);tramG.setAttribute('transform',`translate(${tq[0]} ${tq[1]})`);tramG.setAttribute('opacity',tk);
+  tramT.setAttribute('x',15*U);tramT.setAttribute('y',15*U);
+  tramL.g.setAttribute('transform',`translate(${tq[0]} ${tq[1]+tramL.dy})`);tramL.g.setAttribute('opacity',tk);
+  // parking
+  for(const [p,a] of [[pSafra,16.6],[pYanai,17.6]]){
+    const k=t>=T.C?back(seg(t,a,a+0.45)):0, q=S(p.geo);
+    const o=t>=T.C?seg(t,a,a+0.15)*(1-seg(t,T.end-0.3,T.end)):0;
+    p.g.setAttribute('transform',`translate(${q[0]} ${q[1]}) scale(${Math.max(0.01,k)})`);p.g.setAttribute('opacity',o);
+    p.lab.g.setAttribute('transform',`translate(${q[0]} ${q[1]+p.lab.dy})`);p.lab.g.setAttribute('opacity',o);
+    if(p.sl){p.sl.g.setAttribute('transform',`translate(${q[0]} ${q[1]+p.sl.dy})`);p.sl.g.setAttribute('opacity',o);}
+  }
+  const nc=t>=T.C?back(seg(t,15.9,16.4)):0, nq=S([468,822]);
+  noCar.setAttribute('transform',`translate(${nq[0]} ${nq[1]}) scale(${Math.max(0.01,nc)})`);noCar.setAttribute('opacity',t>=T.C?seg(t,15.9,16.0)*(1-seg(t,T.end-0.3,T.end)):0);
+  // end card
+  const ek=seg(t,T.end,T.end+0.3);
+  endG.setAttribute('opacity',ek);
+  const sk=ease(seg(t,T.end+0.15,T.end+1.6));
+  logoWrap.setAttribute('transform',`translate(${W/2} ${H*(V?0.46:0.44)}) rotate(${(1-sk)*-720}) scale(${0.2+0.8*sk})`);
+  endL.setAttribute("opacity",seg(t,T.end+1.65,T.end+2.0));
+}
+function refit(){[[tt1,.88],[tt2,.88],[tt3,.9],[endL,.9]].forEach(([e,r])=>{const b=+e.dataset.fs||+e.getAttribute('font-size');e.dataset.fs=b;e.setAttribute('font-size',b);const w=e.getComputedTextLength();if(w>W*r)e.setAttribute('font-size',b*W*r/w);});[head,sub,note,note2,...steps.map(x=>x.t)].forEach(e=>e.textContent='\u200b');window._stk=null;}
+window.render=render; window.DUR=T.dur;
+addEventListener('resize',(()=>{let k;return()=>{clearTimeout(k);k=setTimeout(()=>{if(Math.abs(innerWidth-W)>40||Math.abs(innerHeight-H)>40)location.reload()},300)}})());
+Promise.all(['400 20px Hb','600 20px Hb','400 20px Pl','600 20px Pl'].map(f=>document.fonts.load(f))).catch(()=>{}).then(()=>document.fonts.ready).then(()=>{
+  refit();
+  if(P.get('film')) { window.READY=true; return; }
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){render(14.95);return;}
+  const pp=document.getElementById('pp'),IP='<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="3" height="10"/><rect x="7" y="1" width="3" height="10"/></svg>',IL='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>';
+  let paused=false,acc=0,last=performance.now();
+  const setB=()=>{pp.innerHTML=paused?IL:IP;pp.setAttribute('aria-label',PZ[LANG][paused?1:0]);pp.setAttribute('aria-pressed',paused);};
+  pp.hidden=false;setB();pp.addEventListener('click',()=>{paused=!paused;setB();});
+  (function loop(){const n=performance.now();if(!paused)acc+=n-last;last=n;render((acc/1000)%T.dur);requestAnimationFrame(loop);})();
+});
+render(+P.get('t')||0);
+</script>
+</body>
+</html>
